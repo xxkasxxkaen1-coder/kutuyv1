@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kutuy Store</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" />
+</head>
+<body>
+    
+    <div class="container">
+        <img src="logo1.png" alt="Kutuy Store Logo" class="logo">
+        
+        <div class="product-list">
+            
+            <div class="product-item">
+                <img src="Fluorite(TEST).jpg" alt="Fluorite(TEST) Icon" class="product-icon"> 
+                <div class="product-details">
+                    <h3>Fluorite(TEST)</h3> 
+                    </div>
+                <div class="product-actions">
+                    <a href="#" 
+                       onclick="openProductDetail('P1'); return false;" 
+                       class="detail-button-small primary-dual-btn full-height-button"> 
+                        <i class="fas fa-file-alt"></i> ดูรายละเอียด/ดาวโหลดไฟล์
+                    </a>
+                </div>
+            </div>
+            
+            <div class="product-item">
+                <img src="icon256.png" alt="GBOXV2 B Icon" class="product-icon">
+                <div class="product-details">
+                    <h3>GBOXV2 B</h3> 
+                    </div>
+                <div class="product-actions">
+                    <a href="#" 
+                       onclick="openProductDetail('P2'); return false;" 
+                       class="detail-button-small primary-dual-btn full-height-button"> 
+                        <i class="fas fa-file-alt"></i> ดูรายละเอียด/ดาวโหลดไฟล์
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <img src="KutuyPanel.jpg" alt="Panel Kutuy Icon" class="product-icon">
+                <div class="product-details">
+                    <h3>Panel Kutuy</h3> 
+                    </div>
+                <div class="product-actions">
+                    <a href="#" 
+                       onclick="openProductDetail('P3'); return false;" 
+                       class="detail-button-small primary-dual-btn full-height-button">
+                        <i class="fas fa-file-alt"></i> ดูรายละเอียด/ดาวโหลดไฟล์
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <img src="รูปยิงตัวโดนหัว.jpg" alt="Utility Script C Icon" class="product-icon">
+                <div class="product-details">
+                    <h3>โปรยิงตัวโดนหัว อัพเดท</h3> 
+                    </div>
+                <div class="product-actions">
+                    <a href="#" 
+                       onclick="openProductDetail('P4'); return false;" 
+                       class="detail-button-small primary-dual-btn full-height-button">
+                        <i class="fas fa-file-alt"></i> ดูรายละเอียด/ดาวโหลดไฟล์
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <img src="product_image_5.jpg" alt="Map Editor Tool Icon" class="product-icon">
+                <div class="product-details">
+                    <h3>ฟลูก็อป</h3>
+                    </div>
+                <div class="product-actions">
+                    <a href="#" 
+                       onclick="openProductDetail('P5'); return false;" 
+                       class="detail-button-small primary-dual-btn full-height-button">
+                        <i class="fas fa-file-alt"></i> ดูรายละเอียด/ดาวโหลดไฟล์
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="main-actions">
+            <a href="https://kutuy.shop/" target="_blank" class="kutuy-shop-button large-shop-button">
+                KutuyShop <i class="fas fa-globe"></i>
+            </a>
+            
+            <a href="https://discord.gg/c9tU6ZftAf" target="_blank" id="mainButton" class="main-cta-button small-discord-button">
+                discord <i class="fab fa-discord"></i>
+            </a>
+        </div>
+    </div>
+
+    
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <span id="closePassModal" class="close-button">&times;</span>
+            <div class="password-box">
+                <h4><i class="fas fa-lock"></i> รหัสผ่านสำหรับ: <span id="productNameModal" style="color: #00bfff;"></span></h4>
+                <p>กรุณาป้อนรหัสผ่านเพื่อเข้าถึงไฟล์นี้:</p>
+                <input type="password" id="passwordInput" placeholder="รหัสผ่าน" class="password-input-style"> 
+                <p id="passwordError" class="error-message"></p>
+                <button id="submitPassword" class="modal-confirm-btn blue-neon-button">ยืนยัน</button>
+                <input type="hidden" id="downloadLinkStore">
+            </div>
+        </div>
+    </div>
+    
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <span id="closeConfirmModal" class="close-button">&times;</span>
+            <div id="confirmBox" class="confirm-box">
+                </div>
+        </div>
+    </div>
+
+    <div id="productDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 600px; padding: 40px;">
+            <span id="closeDetailModal" class="close-button" onclick="closeModal(document.getElementById('productDetailModal'))">&times;</span>
+            <div class="product-detail-box">
+                <div class="image-wrapper"> 
+                    <img id="detailImage" src="" alt="Product Image" class="detail-image-with-border">
+                </div>
+                
+                <h4 id="detailTitle" style="margin-top: 15px; color: #00bfff; font-size: 1.8em;"></h4>
+                <p id="detailVersion" style="color: #ccc; font-size: 1.1em;"></p>
+                <p id="detailDescription" style="color: #bbb; font-size: 1em; margin-top: 15px; line-height: 1.4;"></p>
+
+                <div id="detailActionButtons" style="margin-top: 25px; display: flex; flex-direction: column; gap: 10px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="ssrip.js"></script> 
+</body>
+</html>

@@ -1,0 +1,414 @@
+/* --- GLOBAL STYLES --- */
+* {
+    box-sizing: border-box; 
+}
+body {
+    font-family: 'Arial', sans-serif;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #000000;
+    background-image: url('bgweb.png'); 
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center center;
+}
+
+.container {
+    max-width: 1400px; 
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.7); 
+    min-height: 100vh; 
+}
+
+.logo {
+    max-width: 280px; 
+    height: auto;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 15px rgba(0, 191, 255, 0.8));
+    transition: filter 0.3s ease;
+}
+.logo:hover {
+    filter: drop-shadow(0 0 25px rgba(0, 191, 255, 1));
+}
+
+/* --- PRODUCT LIST & ITEMS (Layout เหมือนรูปตัวอย่าง) --- */
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 30px; 
+    margin-bottom: 40px;
+    padding: 10px;
+}
+.product-item {
+    background-color: #1a1a1a; /* เปลี่ยนเป็นสีดำด้านใน */
+    border: 3px solid #00bfff; 
+    border-radius: 15px;
+    padding: 10px; /* เพิ่ม padding เพื่อให้เกิดขอบเว้นนิดนึง */
+    text-align: center; 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.5); 
+    overflow: hidden; 
+}
+.product-item:hover {
+    transform: scale(1.03); 
+    box-shadow: 0 0 30px rgba(0, 191, 255, 0.8);
+    border-color: #00e5ff; 
+}
+
+.product-icon {
+    width: 100%; 
+    height: auto; 
+    object-fit: cover; 
+    border-radius: 8px; /* ทำให้รูปโค้งมนเล็กน้อย */
+    border: none; 
+    flex-shrink: 0; 
+}
+
+.product-details {
+    padding: 15px 10px; 
+    min-width: 0; 
+    flex-grow: 1;
+}
+.product-details h3 {
+    margin: 0 0 5px 0; 
+    color: #00bfff; 
+    font-size: 1.2em; 
+}
+.product-details p {
+    display: none; /* ซ่อนรายละเอียดเวอร์ชัน/ขนาดไฟล์ */
+}
+
+.product-actions {
+    padding: 0 15px 15px 15px; 
+    display: flex;
+    flex-direction: column; 
+    gap: 10px; 
+    flex-shrink: 0; 
+}
+
+.product-actions .detail-button-small.full-height-button {
+    height: 60px; 
+    padding: 10px 15px;
+    font-size: 1.1em; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- PRODUCT BUTTONS (Small) --- */
+.detail-button-small { 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 10px 15px; 
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    font-size: 1em; 
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.3); 
+    white-space: nowrap; 
+    width: 100%; 
+}
+.primary-dual-btn { background-color: #00bfff; color: #1a1a1a; }
+.primary-dual-btn:hover { background-color: #00e5ff; }
+
+
+/* --- MAIN ACTIONS BUTTONS (ด้านล่าง) --- */
+.main-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px; 
+    margin-top: 30px;
+}
+
+/* สไตล์ปุ่ม Discord (ขนาดเล็ก) */
+.main-cta-button.small-discord-button {
+    padding: 15px 40px; 
+    background-color: #00bfff; 
+    color: #1a1a1a;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.5); 
+    text-decoration: none;
+    display: inline-flex; 
+    align-items: center;
+    justify-content: center;
+    width: auto; 
+}
+.main-cta-button.small-discord-button:hover { 
+    background-color: #00e5ff; 
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.8);
+}
+.main-cta-button.small-discord-button i { margin-right: 10px; }
+
+
+/* สไตล์ปุ่ม KutuyShop (ใหญ่และเด่นกว่า) */
+.kutuy-shop-button.large-shop-button {
+    padding: 20px 50px; 
+    background-color: #333; 
+    color: #00bfff;
+    border: 3px solid #00bfff; 
+    border-radius: 10px;
+    font-size: 1.4em; 
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none; 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.6);
+}
+.kutuy-shop-button.large-shop-button:hover {
+    background-color: #00bfff;
+    color: #1a1a1a;
+    border-color: #00e5ff;
+    box-shadow: 0 0 35px rgba(0, 191, 255, 1);
+}
+.kutuy-shop-button i { margin-left: 10px; }
+
+
+/* --- MODAL STYLES --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border: 3px solid #00bfff; 
+    width: 90%;
+    max-width: 450px;
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 191, 255, 0.7); 
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* ปุ่มปิด Modal (กากบาท) */
+.close-button {
+    color: #fff;
+    font-size: 35px; 
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 25px; 
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.close-button:hover,
+.close-button:focus {
+    color: #00bfff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+/* สไตล์สำหรับ input รหัสผ่านใหม่ */
+.password-input-style {
+    width: 80%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 2px solid #333;
+    background-color: #000;
+    color: #00bfff;
+    border-radius: 8px;
+    font-size: 1.1em;
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.5); 
+    transition: border-color 0.3s;
+}
+.password-input-style:focus {
+    border-color: #00e5ff;
+}
+
+/* สไตล์สำหรับปุ่มยืนยัน Modal (สีฟ้า Neon) */
+.blue-neon-button {
+    background-color: #00bfff;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 6px;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+    margin-top: 20px;
+    width: 50%; 
+}
+.blue-neon-button:hover {
+    background-color: #00e5ff;
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.8);
+}
+
+/* สไตล์ปุ่มใน Product Detail Modal */
+.product-detail-box #detailActionButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+/* ปุ่มทั่วไปใน Detail Modal */
+.product-detail-box .main-cta-button {
+    padding: 20px 40px; 
+    min-height: 60px; 
+    font-size: 1.3em; 
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* ปุ่มดาวน์โหลดไฟล์ (สีฟ้า) */
+.main-cta-button.blue-button {
+    background-color: #00bfff; 
+    color: #1a1a1a;
+    border: none;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+}
+.main-cta-button.blue-button:hover {
+    background-color: #00e5ff;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.8);
+}
+
+/* ปุ่มสอนใช้ (สีแดง) */
+.main-cta-button.red-button {
+    background-color: #e50914; 
+    color: #fff;
+    border: none;
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.6);
+}
+.main-cta-button.red-button:hover {
+    background-color: #ff0713;
+    box-shadow: 0 0 20px rgba(255, 7, 19, 0.8);
+}
+
+/* สไตล์สำหรับปุ่มพิเศษใน Product Detail Modal (GBOXV2 B) */
+.main-cta-button.primary-dual-btn { /* สำหรับปุ่ม "เข้าสู่เว็บ UDID" */
+    background-color: #00bfff;
+    color: #1a1a1a;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+}
+.main-cta-button.primary-dual-btn:hover {
+    background-color: #00e5ff;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.8);
+}
+
+.main-cta-button.telegram-button { /* สำหรับปุ่ม "เข้าสู่ Telegram" */
+    background-color: #0088cc; /* สี Telegram */
+    color: #fff;
+    box-shadow: 0 0 15px rgba(0, 136, 204, 0.6);
+}
+.main-cta-button.telegram-button:hover {
+    background-color: #00aaff;
+    box-shadow: 0 0 20px rgba(0, 170, 255, 0.8);
+}
+
+.main-cta-button.tutorial-button { /* สำหรับปุ่ม "สอนใช้" (YouTube) */
+    background-color: #ff0000; /* สี YouTube */
+    color: #fff;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+}
+.main-cta-button.tutorial-button:hover {
+    background-color: #ff3333;
+    box-shadow: 0 0 20px rgba(255, 51, 51, 0.8);
+}
+
+
+/* กรอบรูปซ้อนใน Product Detail Modal */
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    padding: 20px; 
+    background-color: #00bfff; 
+    border-radius: 12px; 
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.7);
+    margin-bottom: 20px;
+    
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+}
+.detail-image-with-border {
+    max-width: 100%;
+    height: auto;
+    display: block; 
+    border-radius: 8px; 
+    border: 3px solid #1a1a1a; 
+}
+
+/* --- Responsive Adjustments (Media Query) --- */
+@media (max-width: 1200px) {
+    .product-list {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    }
+}
+@media (max-width: 900px) {
+    .product-list {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+        gap: 20px;
+    }
+    .main-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .kutuy-shop-button.large-shop-button, .main-cta-button.small-discord-button {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .blue-neon-button {
+        width: 70%;
+    }
+}
+@media (max-width: 500px) {
+    .product-list {
+        grid-template-columns: 1fr; 
+    }
+    .modal-content {
+        max-width: 95%;
+        padding: 20px;
+    }
+    .blue-neon-button {
+        width: 90%;
+    }
+    .close-button {
+        font-size: 28px; 
+        top: 8px;
+        right: 18px;
+    }
+    /* ปุ่มใน Detail Modal สำหรับมือถือ */
+    .product-detail-box .main-cta-button {
+        padding: 15px 20px;
+        font-size: 1.1em;
+        min-height: 50px;
+    }
+}

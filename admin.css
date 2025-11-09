@@ -1,0 +1,438 @@
+/* --- GLOBAL STYLES --- */
+body {
+    font-family: 'Arial', sans-serif;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #000000;
+}
+
+/* --- LOGIN PAGE STYLES (สำหรับ #loginPanel) --- */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #000000;
+    position: relative;
+}
+
+/* 🚀 พื้นหลังและ Overlay สำหรับหน้า Login */
+.background-overlay-login {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ใช้พื้นหลังคล้ายเว็บหลัก */
+    background-image: url('bgweb.png'); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    /* Overlay ให้กล่อง Login เด่นขึ้น */
+    background-color: rgba(0, 0, 0, 0.7); 
+    z-index: -1;
+}
+
+.login-box {
+    background-color: rgba(30, 30, 30, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(255, 0, 255, 0.5); /* เงาสีม่วงนีออน */
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid #555;
+}
+
+.admin-logo-login {
+    max-width: 200px;
+    height: auto;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px rgba(0, 191, 255, 0.5));
+}
+.login-header {
+    background-color: #2a2a2a;
+    padding: 20px;
+    margin: -30px -30px 25px -30px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom: 3px solid #ff00ff;
+}
+.login-icon { font-size: 2.5em; color: #ff00ff; margin-bottom: 10px; }
+.login-box h2 { color: #f0f0f0; margin-bottom: 0; font-size: 1.5em; }
+
+input[type="text"], 
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background-color: #222;
+    color: #f0f0f0;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ff00ff; /* สีชมพู/ม่วง สดใส */
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+    transition: background-color 0.3s;
+}
+.login-button:hover { background-color: #cc00cc; }
+.error-message { color: #ff00ff; margin-top: 10px; }
+
+
+/* --- DASHBOARD LAYOUT (สำหรับ #managePanel) --- */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    /* 🚀 พื้นหลัง DashBoard */
+    background-image: url('bgweb.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-color: #000000;
+}
+.hidden { display: none !important; }
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 280px;
+    background-color: rgba(30, 30, 30, 0.95);
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.5);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh; /* ให้เต็มความสูงจอ */
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 0 20px;
+}
+.sidebar-logo {
+    max-width: 150px;
+    filter: drop-shadow(0 0 8px rgba(0, 191, 255, 0.5));
+}
+.sidebar-header h3 {
+    color: #00bfff;
+    margin-top: 5px;
+}
+
+.sidebar-nav {
+    padding: 0 10px;
+}
+.nav-item {
+    display: block;
+    padding: 15px 20px;
+    margin-bottom: 5px;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 1.1em;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
+}
+.nav-item i {
+    margin-right: 15px;
+    font-size: 1.2em;
+}
+.nav-item:hover {
+    background-color: #2a2a2a;
+    color: #ff00ff;
+}
+.nav-item.active {
+    background-color: #ff00ff; /* สีเมนูที่เลือก */
+    color: #1f1f1f; /* ตัวอักษรสีเข้ม */
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(255, 0, 255, 0.3);
+}
+.nav-item.active i {
+    color: #1f1f1f;
+}
+.logout-link {
+    color: #dc3545;
+    margin-top: 30px;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+}
+.logout-link:hover {
+    background-color: #dc3545;
+    color: white;
+}
+
+
+/* --- MAIN CONTENT --- */
+.main-content {
+    flex-grow: 1;
+    padding: 20px 40px;
+    background-color: rgba(0, 0, 0, 0.6); /* Overlay มืดเล็กน้อยบนเนื้อหาหลัก */
+}
+
+.main-header {
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+}
+.main-header h1 {
+    color: #00bfff;
+    font-size: 2.5em;
+    margin: 0;
+}
+.main-header p {
+    color: #ccc;
+    margin-top: 5px;
+}
+
+/* --- SECTION STYLES --- */
+.dashboard-section {
+    background-color: rgba(30, 30, 30, 0.9);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid #444;
+    display: none; /* ซ่อนทุก Section เริ่มต้น */
+}
+.dashboard-section.active-section {
+    display: block; /* แสดงเฉพาะ Section ที่ถูกเลือก */
+}
+.section-title {
+    color: #ffcc00;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #555;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.admin-note {
+    background-color: #2a2a2a;
+    border-left: 5px solid #ffcc00;
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 0.95em;
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+/* Grid สำหรับตั้งค่าทั่วไป/รหัสผ่าน */
+.setting-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.setting-box {
+    background-color: #1f1f1f;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+/* --- 🚨 โค้ดที่จำเป็นสำหรับการแสดงผลตารางสินค้า (Product Table/Grid) --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 0; 
+    background-color: #1f1f1f;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.2);
+}
+
+.product-header, .product-row {
+    display: grid;
+    /* กำหนดความกว้างของคอลัมน์: # | รูป | ชื่อ | คำอธิบาย | จัดการ */
+    grid-template-columns: 40px 80px 1fr 1.5fr 3fr; 
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding: 10px 0;
+}
+.product-header {
+    background-color: #2a2a2a;
+    font-weight: bold;
+    color: #00bfff;
+    padding: 15px 10px;
+    border-bottom: 2px solid #ff00ff;
+}
+.product-row {
+    background-color: #1f1f1f;
+    padding: 15px 10px;
+}
+.product-row:nth-child(even) {
+    background-color: #222;
+}
+
+.header-item, .row-item {
+    padding: 0 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.product-row .row-item {
+    font-size: 0.95em;
+}
+
+/* สไตล์รูปภาพสินค้า */
+.product-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ffcc00;
+}
+
+/* สไตล์ Input ภายในแถว */
+.product-row input {
+    padding: 6px;
+    margin: 3px 0;
+    font-size: 0.9em;
+    border-radius: 4px;
+    background-color: #333;
+    border: 1px solid #555;
+    width: 95%;
+    color: white;
+}
+.product-row .input-name { font-weight: bold; }
+.product-row .input-desc { color: #ccc; }
+
+/* สไตล์ปุ่มจัดการ */
+.manage-button {
+    background-color: #00bfff;
+    color: black;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin-right: 10px;
+    transition: background-color 0.3s;
+}
+.manage-button:hover { background-color: #0099cc; }
+.manage-button.edit-button { 
+    background-color: #ffcc00; 
+    color: black;
+    margin-top: 10px;
+}
+.manage-button.edit-button.active {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* ข้อมูลย่อยที่ซ่อนอยู่ (URL, YouTube) */
+.misc-details {
+    background-color: #2a2a2a;
+    border-top: 1px solid #444;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-radius: 4px;
+}
+.misc-details label {
+    font-size: 0.8em;
+    color: #ff00ff;
+    margin-top: 5px;
+    display: block;
+}
+.misc-details input {
+    width: 98%;
+}
+
+.manage-info {
+    display: block;
+    color: #ff00ff;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+.dual-link-inputs {
+    padding: 5px 0;
+}
+/* --- จบโค้ดตาราง --- */
+
+
+/* ปุ่มบันทึก */
+.save-actions {
+    margin-top: 40px;
+    text-align: center;
+}
+.save-button {
+    width: 50%;
+    max-width: 400px;
+    background-color: #00bfff;
+    color: black;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+    transition: background-color 0.3s;
+}
+.save-button:hover { background-color: #0099cc; }
+.success-message { color: #00bfff; font-weight: bold; margin-top: 15px; }
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 250px;
+    }
+}
+@media (max-width: 900px) {
+    /* บนแท็บเล็ต/มือถือ ให้แสดงเป็นแถวเดียว (ไม่ใช้ตาราง Grid) */
+    .product-grid {
+        display: block;
+    }
+    .product-header {
+        display: none; /* ซ่อน Header */
+    }
+    .product-row {
+        grid-template-columns: 1fr; 
+        border: 2px solid #555;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        padding: 15px;
+    }
+    .row-item {
+        padding: 5px 0;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        text-align: left;
+    }
+    .image-col { text-align: center; }
+    .product-thumb { margin: 10px auto; }
+    .id-col { color: #ffcc00; font-size: 1.1em; border-bottom: 1px solid #444; margin-bottom: 10px; }
+    
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    .main-content {
+        padding: 20px;
+    }
+    .setting-grid, #productSettingsContainer {
+        grid-template-columns: 1fr;
+    }
+    .save-button {
+        width: 100%;
+    }
+}

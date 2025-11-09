@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kutuy Store - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css"> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js" defer></script>
+</head>
+<body>
+
+    <div id="loginPanel" class="login-page">
+        <div class="background-overlay-login"></div>
+        <div class="login-box">
+            <img src="logo1.png" alt="Kutuy Store Logo" class="admin-logo-login">
+            <div class="login-header">
+                <i class="fas fa-lock login-icon"></i>
+                <h2>เข้าสู่ระบบหลังบ้าน</h2>
+            </div>
+            
+            <input type="text" id="adminUsername" placeholder="ชื่อผู้ใช้ (userKutuy888)">
+            <input type="password" id="adminPassword" placeholder="รหัสผ่าน (Kutuy1234)">
+            
+            <button onclick="loginAdmin()" class="login-button">เข้าสู่ระบบ</button>
+            <p id="loginMessage" class="error-message"></p>
+        </div>
+    </div>
+    
+    <div id="managePanel" class="dashboard-container hidden">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="logo1.png" alt="Logo" class="sidebar-logo">
+                <h3>Admin Panel</h3>
+            </div>
+            <nav class="sidebar-nav">
+                
+                <a href="#general-settings" class="nav-item active" data-target="general-settings-content">
+                    <i class="fas fa-tools"></i> ตั้งค่าทั่วไป
+                </a>
+                
+                <a href="#product-settings" class="nav-item" data-target="product-settings-content">
+                    <i class="fas fa-box"></i> จัดการข้อมูลการดาวน์โหลด
+                </a>
+                
+                <a href="#password-settings" class="nav-item" data-target="password-settings-content">
+                    <i class="fas fa-key"></i> จัดการรหัสผ่าน
+                </a>
+                
+                <a href="#" onclick="logoutAdmin(); return false;" class="nav-item logout-link">
+                    <i class="fas fa-sign-out-alt"></i> ออกจากระบบ
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>ภาพรวม Dashboard</h1>
+                <p>ยินดีต้อนรับ, ผู้ดูแลระบบ</p>
+            </header>
+            
+            <div class="content-wrapper">
+                <p class="admin-note">
+                    **การแจ้งเตือน:** ระบบนี้ใช้ **Local Storage** ข้อมูลจะถูกบันทึกในเบราว์เซอร์เท่านั้น กรุณาแก้ไขไฟล์ <code>ssrip.js</code> เพื่อบันทึกถาวรและป้องกันการหายของข้อมูล.
+                </p>
+
+                <section id="general-settings-content" class="dashboard-section active-section">
+                    <h3 class="section-title"><i class="fas fa-tools"></i> ตั้งค่าภาพรวม / ดีไซน์</h3>
+                    <div class="setting-grid">
+                        <div class="setting-box">
+                            <label for="logoUrlInput">URL รูปโลโก้ (หน้าหลัก):</label>
+                            <input type="text" id="logoUrlInput" placeholder="ex: logo1.png">
+                        </div>
+                        <div class="setting-box">
+                            <label for="bgUrlInput">URL รูปพื้นหลัง (หน้าหลัก):</label>
+                            <input type="text" id="bgUrlInput" placeholder="ex: bgweb.png">
+                        </div>
+                        <div class="setting-box">
+                            <label for="mainButtonTextInput">ข้อความปุ่มใหญ่ (เข้าสู่หน้าหลัก):</label>
+                            <input type="text" id="mainButtonTextInput" placeholder="เข้าสู่หน้าหลัก">
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="product-settings-content" class="dashboard-section">
+                    <h3 class="section-title"><i class="fas fa-box"></i> ข้อมูลการดาวน์โหลด / สินค้าทั้งหมด</h3>
+                    <div id="productSettingsContainer" class="product-grid">
+                        </div>
+                </section>
+
+                <section id="password-settings-content" class="dashboard-section">
+                    <h3 class="section-title"><i class="fas fa-key"></i> จัดการรหัสผ่านสินค้า</h3>
+                    <div class="setting-grid">
+                        <div class="setting-box">
+                            <p>รหัสปัจจุบันสำหรับ **[#1]Fluorite(TEST)** คือ: <strong id="currentPasswordDisplay"></strong></p>
+                            <label for="productPasswordInput">รหัสผ่านใหม่:</label>
+                            <input type="password" id="productPasswordInput" placeholder="รหัสผ่านสินค้าใหม่">
+                        </div>
+                    </div>
+                </section>
+
+                <div class="save-actions">
+                    <button onclick="saveAllSettings()" class="save-button"><i class="fas fa-save"></i> บันทึกการตั้งค่าทั้งหมด</button>
+                    <p id="saveAllMessage" class="success-message"></p>
+                </div>
+
+            </div> </main>
+        
+    </div>
+
+    <script src="ssrip.js"></script> 
+</body>
+</html>
